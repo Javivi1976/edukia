@@ -1,0 +1,150 @@
+/* EDUKIA · estructura de la aplicación: menú lateral, barra superior, navegación móvil */
+
+.app { display: grid; grid-template-columns: var(--sidebar-w) 1fr; min-height: 100vh; }
+
+/* ---------- Menú lateral ---------- */
+.sidebar {
+  position: sticky; top: 0; height: 100vh;
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 22px 16px;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 10px; padding: 4px 10px 22px; }
+.brand-mark { width: 38px; height: 38px; }
+.brand-name { font-family: var(--font-display); font-size: 1.45rem; font-weight: 800; letter-spacing: -0.03em; }
+.brand-name span { color: var(--primary); }
+
+.nav-label { padding: 14px 12px 6px; }
+.nav-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 12px; border-radius: 12px;
+  color: var(--ink-2); font-weight: 560;
+  transition: background .15s, color .15s;
+}
+.nav-item:hover { background: var(--surface-2); color: var(--ink); }
+.nav-item.is-active { background: var(--primary-soft); color: var(--primary-strong); }
+.nav-item.is-active .icon { stroke-width: 2.2; }
+.nav-item .badge { margin-left: auto; }
+
+.sidebar-card {
+  margin-top: auto;
+  padding: 16px; border-radius: var(--r-md);
+  background: var(--ink); color: #fff;
+}
+.sidebar-card .eyebrow { color: rgba(255,255,255,.6); }
+.sidebar-card strong { display: block; font-size: 1.05rem; margin: 4px 0 10px; }
+.sidebar-card .bar { background: rgba(255,255,255,.15); }
+
+/* ---------- Zona principal ---------- */
+.main { min-width: 0; display: flex; flex-direction: column; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  height: var(--topbar-h);
+  display: flex; align-items: center; gap: 16px;
+  padding: 0 32px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent;
+}
+.topbar.is-scrolled { border-bottom-color: var(--line); }
+.topbar-brand { display: none; align-items: center; gap: 8px; }
+.topbar-brand .brand-mark { width: 32px; height: 32px; }
+.topbar-brand .brand-name { font-size: 1.25rem; }
+
+.search {
+  flex: 1; max-width: 440px;
+  display: flex; align-items: center; gap: 10px;
+  height: 44px; padding: 0 14px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+  color: var(--muted);
+}
+.search input { flex: 1; border: 0; outline: 0; background: transparent; color: var(--ink); min-width: 0; }
+.search kbd { font: inherit; font-size: .75rem; padding: 2px 7px; border: 1px solid var(--line); border-radius: 6px; }
+
+.topbar-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.pill-stat {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 40px; padding: 0 14px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--line);
+  font-weight: 650; font-size: .92rem;
+}
+.pill-stat.flame { color: var(--coral-strong); }
+.pill-stat.xp { color: var(--sun-strong); }
+.icon-btn {
+  width: 42px; height: 42px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--surface); border: 1px solid var(--line); color: var(--ink-2);
+  position: relative;
+}
+.icon-btn:hover { color: var(--ink); border-color: var(--line-strong); }
+.icon-btn .dot { position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--coral); border: 2px solid var(--surface); }
+.avatar {
+  width: 42px; height: 42px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--sun), var(--coral));
+  color: #fff; font-weight: 750; font-size: .95rem;
+}
+
+.view {
+  width: 100%; max-width: 1240px;
+  margin: 0 auto;
+  padding: 12px 32px 56px;
+  animation: entrar .28s ease;
+}
+@keyframes entrar { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Navegación inferior (móvil) ---------- */
+.bottomnav { display: none; }
+
+/* ---------- Rejillas ---------- */
+.grid { display: grid; gap: 20px; }
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid-main { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; }
+.stack { display: flex; flex-direction: column; gap: 20px; }
+.row { display: flex; align-items: center; gap: 12px; }
+.row-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.section { margin-top: 32px; }
+.section-head { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1180px) {
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-main { grid-template-columns: minmax(0, 1fr) 300px; }
+}
+
+@media (max-width: 960px) {
+  .app { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .topbar { padding: 0 18px; height: 64px; }
+  .topbar-brand { display: flex; }
+  .search { display: none; }
+  .pill-stat.xp { display: none; }
+  .view { padding: 8px 18px calc(var(--bottomnav-h) + 32px); }
+  .grid-main, .grid-3 { grid-template-columns: minmax(0, 1fr); }
+  .bottomnav {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    height: calc(var(--bottomnav-h) + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--surface); border-top: 1px solid var(--line);
+    box-shadow: 0 -6px 20px rgba(27,32,51,.06);
+  }
+  .bottomnav a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    font-size: .72rem; font-weight: 600; color: var(--muted);
+  }
+  .bottomnav a.is-active { color: var(--primary-strong); }
+  .bottomnav a.is-active .icon { stroke-width: 2.3; }
+}
+
+@media (max-width: 620px) {
+  .grid-2, .grid-4 { grid-template-columns: minmax(0, 1fr); }
+  .grid-4.keep-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pill-stat { padding: 0 11px; height: 38px; }
+  .icon-btn.hide-sm { display: none; }
+}
